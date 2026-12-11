@@ -1,8 +1,8 @@
 from sklearn.datasets import fetch_openml
 
 
-def load_credit_data():
-    """Download the German credit table aand adda  0/1 target column"""
+def load_credit_data(): 
+    """Download the German credit table and add a 0/1 target column."""
     data = fetch_openml("credit-g", version=1, as_frame=True)
     df = data.frame
     df["is_bad"] = (df["class"] == "bad").astype(int)
