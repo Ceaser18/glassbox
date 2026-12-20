@@ -1,8 +1,8 @@
 import joblib
-from harness.tools import Tool, ToolRegistry
 
 from apps.credit.data import load_credit_data
 from apps.credit.train import PROTECTED
+from harness.tools import Tool, ToolRegistry
 
 MODEL_PATH = "models/credit_lr.joblib"
 THRESHOLD = 0.5
