@@ -1,4 +1,5 @@
 import joblib
+from harness.tools import Tool, ToolRegistry
 
 from apps.credit.data import load_credit_data
 from apps.credit.train import PROTECTED
@@ -61,3 +62,25 @@ class CreditTools:
 
 def load_tools():
     return CreditTools(load_credit_data(), joblib.load(MODEL_PATH))
+
+
+def build_registry(tools):
+    registry = ToolRegistry()
+    registry.register(
+        Tool(
+            "get_applicant",
+            "Look up an applicant's details by applicant_id.",
+            tools.get_applicant,
+        )
+    )
+    registry.register(
+        Tool(
+            "predict",
+            "Risk score (0-1) and decision for an applicant_id.",
+            tools.predict,
+        )
+    )
+    registry.register(
+        Tool("explain", "Top reasons pushing an applicant's risk up.", tools.explain)
+    )
+    return registry
