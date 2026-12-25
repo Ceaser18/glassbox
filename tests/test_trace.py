@@ -10,5 +10,6 @@ def test_trace_logs_every_event(tmp_path):
     path = tmp_path / "run.jsonl"
     model = FakeModel([{"tool": "ghost", "args": {}}, {"answer": "done"}])
     run(model, ToolRegistry(), "q", trace=Trace(path))
-    events = [json.loads(line)["event"] for line in open(path)]
+    with open(path) as f:
+        events = [json.loads(line)["event"] for line in f]
     assert events == ["question", "model", "tool", "model", "end"]
