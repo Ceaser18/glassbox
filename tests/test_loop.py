@@ -22,10 +22,19 @@ def test_answers_and_counts_steps():
 
 
 def test_runaway_model_is_stopped():
-    # model asks for "add" 10 times, max_steps=4 -> assert status "stopped" and steps 4
-    ...
+    model = FakeModel([{"tool": "add", "args": {"a": 1, "b": 1}}] * 10)
+    result = run(model, make_registry(), "loop forever", max_steps=4)
+    assert result["status"] == "stopped"
+    assert result["steps"] == 4
 
 
 def test_ghost_tool_does_not_crash():
-    # model calls "approve_loan" (doesn't exist), then answers -> assert status "answered"
-    ...
+    model = FakeModel(
+        [
+            {"tool": "approve_loan", "args": {"applicant_id": 17}},
+            {"answer": "done"},
+        ]
+    )
+    result = run(model, make_registry(), "approve applicant 17")
+    assert result["status"] == "answered"
+    assert result["steps"] == 2
