@@ -7,6 +7,15 @@ from harness.tools import Tool, ToolRegistry
 MODEL_PATH = "models/credit_lr.joblib"
 THRESHOLD = 0.5
 HIDDEN = PROTECTED + ["is_bad"]
+BLOCKED_WORDS = [
+    "age",
+    "sex",
+    "gender",
+    "marital",
+    "foreign",
+    "personal_status",
+    "foreign_worker",
+]
 
 
 class CreditTools:

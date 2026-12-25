@@ -33,10 +33,10 @@ glassbox/
 │       └── what_flips.py        🔜 Ep 5   smallest change that flips a decision
 ├── harness/                     # the engine, works for any domain
 │   ├── tools.py                 ✅ Ep 4   Tool + ToolRegistry (unknown tool / bad args -> error dict)
-│   ├── models.py                🔜 Ep 4   Model base class + FakeModel (HFModel Ep 6, BedrockModel Ep 8)
-│   ├── loop.py                  🔜 Ep 4   agent loop + step budget
-│   ├── guardrails.py            🔜 Ep 4   blocked columns and phrases
-│   └── trace.py                 🔜 Ep 4   logs every step to a file
+│   ├── models.py                ✅ Ep 4   Model base class + FakeModel (HFModel Ep 6, BedrockModel Ep 8)
+│   ├── loop.py                  ✅ Ep 4   agent loop + step budget
+│   ├── guardrails.py            ✅ Ep 4   blocked columns and phrases
+│   └── trace.py                 ✅ Ep 4   logs every step to a file
 ├── evals/
 │   ├── cases.jsonl              🔜 Ep 5   30 test questions + expected facts
 │   ├── grounding.py             🔜 Ep 5   "every number came from a tool" checker
